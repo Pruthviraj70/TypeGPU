@@ -6,7 +6,8 @@ const PublishTags = ['alpha', 'beta', 'rc', 'nightly'] as const;
 const PublishTag = type.or('undefined', ...PublishTags.map((tag) => `"${tag}"` as const));
 
 const packageJSON = await readPackageJSON();
-const chosenPublishTag = PublishTag.assert(process.env.npm_config_tag);
+// pnpm strips `npm_config_*` from the environment of scripts, so the tag has its own variable
+const chosenPublishTag = PublishTag.assert(process.env.PUBLISH_TAG);
 
 export function verifyPublishTag() {
   let tagVerified = false;
@@ -14,7 +15,7 @@ export function verifyPublishTag() {
     if (packageJSON.version?.includes(`-${tag}.`)) {
       if (tag !== chosenPublishTag) {
         throw new Error(
-          `Publishing under a mismatched tag "${chosenPublishTag}" for version ${packageJSON.version}. Use --tag ${tag}`,
+          `Publishing under a mismatched tag "${chosenPublishTag}" for version ${packageJSON.version}. Use PUBLISH_TAG=${tag} pnpm publish --tag ${tag}`,
         );
       }
 
