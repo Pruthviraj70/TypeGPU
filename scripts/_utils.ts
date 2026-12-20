@@ -74,6 +74,7 @@ export function getTag(version: string): string {
   if (version.includes('-beta.')) return 'beta';
   if (version.includes('-rc.')) return 'rc';
   if (version.includes('-nightly.')) return 'nightly';
+  if (version.includes('-canary-')) return 'canary';
   if (!version.includes('-')) return 'latest';
   throw new Error(`Invalid version: ${version}`);
 }

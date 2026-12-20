@@ -105,6 +105,12 @@ We provide a [lint plugin](/TypeGPU/tooling/eslint-plugin-typegpu) that helps wi
 If you use AI coding agents, see [AI Tools](/TypeGPU/tooling/ai-tools) for the official TypeGPU Skill and runtime inspector MCP.
 :::
 
+### Canary releases
+
+Every change merged to the `main` branch is published to npm under the **`canary`** tag (`npm install typegpu@canary unplugin-typegpu@canary`).
+All packages are published together from one commit, so install every TypeGPU package as a canary of the same commit and do not mix them with stable versions.
+On pnpm, list the packages in [`minimumReleaseAgeExclude`](https://pnpm.io/settings/dependency-resolution), because a canary younger than a day otherwise resolves to an older prerelease.
+
 ### Troubleshooting
 
 <details>
